@@ -126,20 +126,20 @@ if __name__ == "__main__":
                 report, plugins = check_server(server.ip, server.id)
                 session.add(report)
 
-            has_normal = session.scalar(
-            select(Report.id)
-            .where(
-                Report.server_id == server.id,
-                Report.online == True,
-                Report.id.in_(
-                    select(Report.id)
-                    .where(Report.server_id == server.id)
-                    .order_by(Report.time.desc())
-                    .limit(5)
+                has_normal = session.scalar(
+                select(Report.id)
+                .where(
+                    Report.server_id == server.id,
+                    Report.online == True,
+                    Report.id.in_(
+                        select(Report.id)
+                        .where(Report.server_id == server.id)
+                        .order_by(Report.time.desc())
+                        .limit(5)
+                    )
                 )
+                .limit(1)
             )
-            .limit(1)
-        )
 
             if has_normal is None:
                 server.enabled = False
